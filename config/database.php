@@ -1,18 +1,27 @@
 <?php
+
+
 class Database
 {
-    private const HOST     = 'localhost';
-    private const BASE     = 'Angela_PruebaFinal';
-    private const USUARIO  = 'root';
-    private const PASSWORD = '';
-
-    public static function conectar(): PDO
+    public static function conectar()
     {
-        $dsn = 'mysql:host=' . self::HOST . ';dbname=' . self::BASE . ';charset=utf8mb4';
+        $servidor = 'localhost';
+        $base     = 'Angela_PruebaFinal';
+        $usuario  = 'root';
+        $password = '';
 
-        return new PDO($dsn, self::USUARIO, self::PASSWORD, [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ]);
+        try {
+            $conexion = new PDO(
+                "mysql:host=$servidor;dbname=$base;charset=utf8mb4",
+                $usuario,
+                $password
+            );
+            
+            $conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            $conexion->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+            return $conexion;
+        } catch (PDOException $e) {
+            die('Error de conexión: ' . $e->getMessage());
+        }
     }
 }
