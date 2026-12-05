@@ -67,8 +67,11 @@ class PrestamoController
 
     public function cancelar()
     {
-        $this->modelo->cancelar($_POST['id_solicitud'] ?? 0);
-        mensaje('ok', 'Solicitud cancelada.');
+        if ($this->modelo->cancelar($_POST['id_solicitud'] ?? 0)) {
+            mensaje('ok', 'Solicitud cancelada.');
+        } else {
+            mensaje('error', 'Solo se pueden cancelar solicitudes que estén En espera.');
+        }
         redirigir('prestamo', 'listar');
     }
 
@@ -134,9 +137,12 @@ class PrestamoController
     public function pagarMulta()
     {
         $devolucion = new Devolucion();
-        $devolucion->pagarMulta($_POST['id_multa'] ?? 0);
 
-        mensaje('ok', 'Multa registrada como pagada.');
+        if ($devolucion->pagarMulta($_POST['id_multa'] ?? 0)) {
+            mensaje('ok', 'Multa registrada como pagada.');
+        } else {
+            mensaje('error', 'Esa multa no existe o ya estaba pagada.');
+        }
         redirigir('prestamo', 'multas');
     }
 }

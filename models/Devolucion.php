@@ -141,11 +141,13 @@ class Devolucion
         return $this->db->query($sql)->fetchAll();
     }
 
+    // Devuelve true si la marcó como pagada, o false si no existe o ya estaba pagada
     public function pagarMulta($id_multa)
     {
         $sql = "UPDATE multas SET estado = 'Pagada', fecha_pago = NOW()
                 WHERE id_multa = :id AND estado = 'Pendiente'";
         $consulta = $this->db->prepare($sql);
         $consulta->execute([':id' => $id_multa]);
+        return $consulta->rowCount() > 0;
     }
 }
