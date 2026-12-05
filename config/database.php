@@ -1,5 +1,5 @@
 <?php
-
+// Archivo de conexión a la base de datos
 
 class Database
 {
@@ -16,7 +16,7 @@ class Database
                 $usuario,
                 $password
             );
-            
+            // Si una consulta falla, PHP lanza una excepción (así la podemos capturar con try/catch)
             $conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             $conexion->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
             return $conexion;
