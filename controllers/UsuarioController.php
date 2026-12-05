@@ -133,9 +133,28 @@ class UsuarioController
         } elseif (strtolower(pathinfo($subido['name'], PATHINFO_EXTENSION)) != 'csv') {
             $resultado['errores'][] = 'El archivo debe ser .csv';
         } else {
-            $archivo = fopen($subido['tmp_name'], 'r');
-            fgetcsv($archivo, 0, ';'); // la primera fila son los títulos: la saltamos
+            // Excel en Windows suele guardar el CSV en ANSI (tildes y ñ se dañan).
+            // Si el archivo no es UTF-8, lo convertimos antes de leerlo.
+            $contenido = file_get_contents($subido['tmp_name']);
+            if (!mb_check_encoding($contenido, 'UTF-8')) {
+                $contenido = mb_convert_encoding($contenido, 'UTF-8', 'Windows-1252');
+            }
+            $archivo = fopen('php://temp', 'r+');
+            fwrite($archivo, $contenido);
+            rewind($archivo);
+
+            $titulos = fgetcsv($archivo, 0, ';'); // la primera fila son los títulos: la saltamos
             $numeroFila = 1;
+
+            // Si los títulos vienen en una sola columna, el archivo está separado por comas
+            if ($titulos !== false && count($titulos) == 1 && strpos($titulos[0], ',') !== false) {
+                $resultado['errores'][] = 'El archivo debe estar separado por punto y coma (;), no por comas.';
+                fclose($archivo);
+                require 'views/menus/header.php';
+                require 'views/cargar_csv.php';
+                require 'views/menus/footer.php';
+                return;
+            }
 
             while (($fila = fgetcsv($archivo, 0, ';')) !== false) {
                 $numeroFila++;
@@ -248,9 +267,14 @@ class UsuarioController
 
         $volver = 'index.php?controller=usuario&action=editar&documento=' . urlencode($documento);
 
-        if ($nombres == '' || !filter_var($correo, FILTER_VALIDATE_EMAIL)
-            || !ctype_digit($tel) || !$this->modelo->existeFicha($ficha)) {
-            mensaje('error', 'Revisa los datos: nombre, correo, teléfono (solo números) y ficha son obligatorios.');
+        if (!$this->modelo->existeDocumento($documento)) {
+            mensaje('error', 'El usuario no existe.');
+            redirigir('usuario', 'listar');
+        }
+        if ($nombres == '' || strlen($nombres) > 100 || !filter_var($correo, FILTER_VALIDATE_EMAIL)
+            || strlen($correo) > 100 || !ctype_digit($tel) || strlen($tel) > 15
+            || !$this->modelo->existeFicha($ficha)) {
+            mensaje('error', 'Revisa los datos: nombre (máx. 100), correo, teléfono (solo números, máx. 15) y ficha son obligatorios.');
             header('Location: ' . $volver);
             exit;
         }

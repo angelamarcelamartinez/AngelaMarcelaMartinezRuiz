@@ -7,7 +7,7 @@
         </p>
         <p class="formato">documento ; nombres_aprendiz ; correo_apre ; tel_apre ; id_rol ; estado_apre ; ficha</p>
 
-        <p><a href="docs/usuario.csv" download="plantilla_usuarios.csv">Descargar plantilla CSV</a></p>
+        <p><a href="otros/usuario.csv" download="plantilla_usuarios.csv">Descargar plantilla CSV</a></p>
 
         <form method="post" action="index.php?controller=usuario&action=subirCsv" enctype="multipart/form-data">
             <label for="archivo">Archivo CSV</label>
