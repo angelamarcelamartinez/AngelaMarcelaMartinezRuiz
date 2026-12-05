@@ -6,12 +6,13 @@ session_start();
 require_once 'config/config.php';
 require_once 'config/database.php';
 require_once 'models/Prestamo.php';
+require_once 'models/Usuario.php';
 
 // controller = qué controlador, action = qué método. Si no vienen, usamos estos
 $controller = $_GET['controller'] ?? 'usuario';
 $action     = $_GET['action'] ?? 'login';
 
-// Solo existen estos tres controladores
+// Solo existen estos cuatro controladores
 if (!in_array($controller, ['usuario', 'equipo', 'prestamo', 'ficha'])) {
     die('Controlador no encontrado');
 }
@@ -23,6 +24,14 @@ $esPublica = ($controller == 'usuario' && in_array($action, $publicas));
 if (!$esPublica) {
     // 1. Si no ha iniciado sesión, lo mandamos al login
     if (!isset($_SESSION['documento'])) {
+        redirigir('usuario', 'login');
+    }
+
+    // 1b. Si lo inactivaron (o lo borraron) mientras estaba conectado, se cierra su sesión
+    $quien = (new Usuario())->buscar($_SESSION['documento']);
+    if (!$quien || $quien['estado_apre'] != 'Activo') {
+        unset($_SESSION['documento'], $_SESSION['nombres'], $_SESSION['primer_ingreso']);
+        mensaje('error', 'Tu usuario está inactivo.');
         redirigir('usuario', 'login');
     }
 
