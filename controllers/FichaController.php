@@ -39,9 +39,10 @@ class FichaController
         // Validaciones: nos quedamos con el primer error
         if (!ctype_digit($ficha) || strlen($ficha) < 5 || strlen($ficha) > 10) {
             $error = 'La ficha debe tener solo números (entre 5 y 10 dígitos).';
-        } elseif ($nombre == '') {
-            $error = 'El nombre del programa es obligatorio.';
-        } elseif (!ctype_digit($nivel) || !ctype_digit($ambiente)) {
+        } elseif ($nombre == '' || strlen($nombre) > 100) {
+            $error = 'El nombre del programa es obligatorio (máximo 100 caracteres).';
+        } elseif (!ctype_digit($nivel) || !ctype_digit($ambiente)
+                  || !$this->modelo->existeNivel($nivel) || !$this->modelo->existeAmbiente($ambiente)) {
             $error = 'Selecciona el nivel de formación y el ambiente.';
         } elseif (!in_array($jornada, ['Mañana', 'Tarde', 'Noche'])) {
             $error = 'Selecciona la jornada.';

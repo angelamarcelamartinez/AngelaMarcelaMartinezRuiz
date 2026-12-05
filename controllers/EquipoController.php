@@ -180,7 +180,12 @@ class EquipoController
         if (strlen($serial) > 50 || strlen($codigo) > 20) {
             return 'El serial admite máximo 50 caracteres y el código máximo 20.';
         }
-        if (!ctype_digit($tipo) || !ctype_digit($ambiente)) {
+        if (strlen($marca) > 40 || strlen($modelo) > 60) {
+            return 'La marca admite máximo 40 caracteres y el modelo máximo 60.';
+        }
+        // El tipo y el ambiente deben ser números que existan en la base de datos
+        if (!ctype_digit($tipo) || !ctype_digit($ambiente)
+            || !$this->modelo->existeTipo($tipo) || !$this->modelo->existeAmbiente($ambiente)) {
             return 'Selecciona el tipo de equipo y el ambiente.';
         }
         return null;

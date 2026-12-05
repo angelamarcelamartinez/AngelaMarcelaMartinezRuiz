@@ -89,6 +89,12 @@ class Prestamo
         // 1. ¿Cumple los requisitos? Si no, la solicitud queda Rechazada con su motivo
         $motivo = $this->validarRequisitos($documento, $serial, $horas);
         if ($motivo !== null) {
+            // Si las horas no son válidas o el equipo no existe, la tabla no deja guardar
+            // la solicitud (CHECK y llave foránea): solo avisamos, sin guardarla.
+            if ($horas < 1 || $horas > HORAS_MAXIMAS || $motivo == 'El equipo no existe.') {
+                return ['estado' => 'Rechazada', 'mensaje' => 'Solicitud rechazada: ' . $motivo];
+            }
+
             $id = $this->guardarSolicitud($documento, $serial, $horas, 'Rechazada', $motivo);
             $this->notificar($id);
             return ['estado' => 'Rechazada', 'mensaje' => 'Solicitud rechazada: ' . $motivo];
@@ -291,12 +297,14 @@ class Prestamo
 
     // 7. CANCELAR UNA SOLICITUD EN ESPERA
 
+    // Devuelve true si la canceló, o false si no existe o ya no estaba En espera
     public function cancelar($id_solicitud)
     {
         $sql = "UPDATE solicitudes SET estado = 'Cancelada'
                 WHERE id_solicitud = :id AND estado = 'En espera'";
         $consulta = $this->db->prepare($sql);
         $consulta->execute([':id' => $id_solicitud]);
+        return $consulta->rowCount() > 0;
     }
 
     // 8. CONSULTAS PARA MOSTRAR EN PANTALLA

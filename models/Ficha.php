@@ -17,6 +17,21 @@ class Ficha
         return $consulta->fetchColumn() > 0;
     }
 
+    // Revisan que el nivel y el ambiente escogidos existan en sus catálogos
+    public function existeNivel($id_nivel)
+    {
+        $consulta = $this->db->prepare('SELECT COUNT(*) FROM niveles_formacion WHERE id_nivel_forma = :id');
+        $consulta->execute([':id' => $id_nivel]);
+        return $consulta->fetchColumn() > 0;
+    }
+
+    public function existeAmbiente($id_ambiente)
+    {
+        $consulta = $this->db->prepare('SELECT COUNT(*) FROM ambientes WHERE id_ambiente = :id');
+        $consulta->execute([':id' => $id_ambiente]);
+        return $consulta->fetchColumn() > 0;
+    }
+
     // Todas las fichas con el nombre del nivel y del ambiente
     public function listar()
     {

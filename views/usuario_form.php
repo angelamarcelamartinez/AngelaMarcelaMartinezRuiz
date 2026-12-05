@@ -8,13 +8,13 @@
             <input type="hidden" name="documento" value="<?= e($usuario['documento']) ?>">
 
             <label for="nombres">Nombres</label>
-            <input type="text" id="nombres" name="nombres" value="<?= e($usuario['nombres_aprendiz']) ?>" required>
+            <input type="text" id="nombres" name="nombres" maxlength="100" value="<?= e($usuario['nombres_aprendiz']) ?>" required>
 
             <label for="correo">Correo</label>
-            <input type="email" id="correo" name="correo" value="<?= e($usuario['correo_apre']) ?>" required>
+            <input type="email" id="correo" name="correo" maxlength="100" value="<?= e($usuario['correo_apre']) ?>" required>
 
             <label for="tel">Teléfono</label>
-            <input type="text" id="tel" name="tel" value="<?= e($usuario['tel_apre']) ?>" required>
+            <input type="text" id="tel" name="tel" maxlength="15" value="<?= e($usuario['tel_apre']) ?>" required>
 
             <label for="ficha">Ficha</label>
             <select id="ficha" name="ficha">

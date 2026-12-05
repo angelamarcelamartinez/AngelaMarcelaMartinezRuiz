@@ -28,6 +28,21 @@ class Equipo
         return $consulta->fetchColumn() > 0;
     }
 
+    // Revisan que el tipo y el ambiente escogidos existan en sus catálogos
+    public function existeTipo($id_tipo)
+    {
+        $consulta = $this->db->prepare('SELECT COUNT(*) FROM tipos_pc WHERE id_tipo_pc = :id');
+        $consulta->execute([':id' => $id_tipo]);
+        return $consulta->fetchColumn() > 0;
+    }
+
+    public function existeAmbiente($id_ambiente)
+    {
+        $consulta = $this->db->prepare('SELECT COUNT(*) FROM ambientes WHERE id_ambiente = :id');
+        $consulta->execute([':id' => $id_ambiente]);
+        return $consulta->fetchColumn() > 0;
+    }
+
     // ---------- CREATE ----------
 
     // Un equipo nuevo siempre empieza Disponible
