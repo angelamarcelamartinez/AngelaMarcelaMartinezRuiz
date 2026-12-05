@@ -5,6 +5,8 @@
 -- Las tarifas de la multa NO van en una tabla: están como constantes en PHP.
 -- =====================================================================
 
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS Angela_PruebaFinal
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
@@ -125,3 +127,79 @@ CREATE TABLE multas (
     fecha_pago        DATETIME NULL,
     FOREIGN KEY (id_devolucion) REFERENCES devoluciones(id_devolucion)
 ) ENGINE=InnoDB;
+
+-- =====================================================================
+-- DATOS INICIALES: roles, catálogos, fichas, usuario inicial y equipos.
+-- Usuario inicial para entrar: documento 1000000000 / contraseña Aprendiz123*
+-- Los demás aprendices se crean desde el CSV (con la sesión iniciada).
+-- =====================================================================
+USE Angela_PruebaFinal;
+INSERT INTO roles (id_rol, nombre_rol) VALUES
+  ('1', 'Aprendiz'),
+  ('2', 'Administrador'),
+  ('3', 'Encargado');
+
+INSERT INTO niveles_formacion (id_nivel_forma, nombre_nivel) VALUES
+  ('1', 'Auxiliar'),
+  ('2', 'Operario'),
+  ('3', 'Técnico'),
+  ('4', 'Tecnólogo'),
+  ('5', 'Especialización Tecnológica'),
+  ('6', 'Curso Complementario'),
+  ('7', 'Profundización Técnica'),
+  ('8', 'Formación Virtual'),
+  ('9', 'Articulación con la Media'),
+  ('10', 'Formación Titulada Especial');
+
+INSERT INTO ambientes (id_ambiente, nombre_ambiente) VALUES
+  ('1', 'Sala de Sistemas 1'),
+  ('2', 'Sala de Sistemas 2'),
+  ('3', 'Sala de Sistemas 3'),
+  ('4', 'Laboratorio de Redes'),
+  ('5', 'Aula 101'),
+  ('6', 'Aula 102'),
+  ('7', 'Aula 201'),
+  ('8', 'Aula 202'),
+  ('9', 'Auditorio'),
+  ('10', 'Biblioteca');
+
+INSERT INTO tipos_pc (id_tipo_pc, nombre_tipo) VALUES
+  ('1', 'Portátil'),
+  ('2', 'Computador de Escritorio'),
+  ('3', 'Todo en Uno'),
+  ('4', 'Tablet'),
+  ('5', 'Mini PC'),
+  ('6', 'Estación de Trabajo'),
+  ('7', 'Chromebook'),
+  ('8', 'Portátil 2 en 1'),
+  ('9', 'Portátil Gamer'),
+  ('10', 'Netbook');
+
+INSERT INTO formacion (ficha_forma, nom_forma, id_nivel_forma, jornada_forma, id_ambiente) VALUES
+  ('3311947', 'Análisis y Desarrollo de Software', '4', 'Mañana', '1'),
+  ('3311948', 'Gestión de Redes de Datos', '4', 'Tarde', '4'),
+  ('3311949', 'Producción Multimedia', '4', 'Noche', '3'),
+  ('3311950', 'Mantenimiento de Equipos de Cómputo', '3', 'Mañana', '2'),
+  ('3311951', 'Programación de Software', '3', 'Tarde', '2'),
+  ('3311952', 'Gestión Empresarial', '4', 'Noche', '5'),
+  ('3311953', 'Contabilización de Operaciones Comerciales y Financieras', '3', 'Mañana', '6'),
+  ('3311954', 'Asistencia Administrativa', '3', 'Tarde', '7'),
+  ('3311955', 'Gestión Logística', '4', 'Mañana', '8'),
+  ('3311956', 'Animación Digital', '4', 'Noche', '3');
+
+-- Usuario inicial para poder entrar al sistema y cargar el CSV de aprendices
+-- Documento: 1000000000   Contraseña: Aprendiz123*   (ya no pide cambiarla: primer_ingreso = 0)
+INSERT INTO usuario (documento, nombres_aprendiz, correo_apre, tel_apre, id_rol, estado_apre, ficha, contrasena, primer_ingreso) VALUES
+  ('1000000000', 'Aprendiz Inicial', 'aprendiz@sistema.com', '3000000000', 1, 'Activo', '3311947', '$2y$10$sRTpSexzdKa7XoQC9oHgEOgaLm.pXr4N5XOmUefl2JXFQbVOdlX92', 0);
+
+INSERT INTO equipos (serial_pc, codigo_pc, id_tipo_pc, marca_pc, estado_pc, model_pc, id_ambiente) VALUES
+  ('SN-HP-0001', 'PC-001', '1', 'HP', 'Disponible', 'ProBook 450', '1'),
+  ('SN-LE-0002', 'PC-002', '1', 'Lenovo', 'Disponible', 'ThinkPad E14', '2'),
+  ('SN-DE-0003', 'PC-003', '2', 'Dell', 'Disponible', 'OptiPlex 3080', '3'),
+  ('SN-AS-0004', 'PC-004', '3', 'Asus', 'Disponible', 'AiO 24', '1'),
+  ('SN-AC-0005', 'PC-005', '1', 'Acer', 'Disponible', 'Aspire 5', '2'),
+  ('SN-HP-0006', 'PC-006', '5', 'HP', 'Disponible', 'Mini M70', '3'),
+  ('SN-LE-0007', 'PC-007', '8', 'Lenovo', 'Disponible', 'Chromebook 14', '1'),
+  ('SN-DE-0008', 'PC-008', '1', 'Dell', 'Disponible', 'IdeaPad Flex', '2'),
+  ('SN-AS-0009', 'PC-009', '2', 'Asus', 'Disponible', 'Vostro 3510', '3'),
+  ('SN-AC-0010', 'PC-010', '1', 'Acer', 'Disponible', 'ProDesk 400', '1');

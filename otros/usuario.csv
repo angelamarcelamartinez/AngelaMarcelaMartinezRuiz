@@ -1,9 +1,9 @@
 ﻿documento;nombres_aprendiz;correo_apre;tel_apre;id_rol;estado_apre;ficha
 1110500101;Laura Sofía Gómez Peña;laura.gomez@example.com;3101234501;1;Activo;3311947
-1110500102;Carlos Andrés Rojas Díaz;carlos.rojas@example.com;3101234502;1;Activo;3311947
+1110500102;Carlos Andrés Rojas Díaz;carlos.rojas@example.com;3101234502;2;Activo;3311947
 1110500103;María Fernanda Torres Cruz;maria.torres@example.com;3101234503;1;Activo;3311947
-1110500104;Juan David Castro Vega;juan.castro@example.com;3101234504;1;Activo;3311947
-1110500105;Ana Lucía Herrera Mora;ana.herrera@example.com;3101234505;1;Activo;3311948
+1110500104;Juan David Castro Vega;juan.castro@example.com;3101234504;3;Activo;3311947
+1110500105;Ana Lucía Herrera Mora;ana.herrera@example.com;3101234505;2;Activo;3311948
 1110500106;Diego Alejandro Ríos Soto;diego.rios@example.com;3101234506;1;Activo;3311948
 1110500107;Valentina Parra Núñez;valentina.parra@example.com;3101234507;1;Activo;3311950
 1110500108;Sebastián Ortiz Lara;sebastian.ortiz@example.com;3101234508;1;Activo;3311951
